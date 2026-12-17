@@ -1,0 +1,130 @@
+﻿======================================================================
+ ENTRENAMIENTO RETO API: APROBACIÓN ACADÉMICA (DATASET REAL UCI)
+======================================================================
+Origen: UCI Machine Learning Repository - student-por.csv (649 registros)
+Variables predictoras (X): ['age', 'studytime', 'failures', 'freetime', 'goout', 'absences', 'G1', 'G2']
+Variable objetivo (y): 'aprobado' -> {1: 549, 0: 100}
+
+Muestras -> Train: 519 | Test: 130
+Exactitud en prueba (Accuracy): 90.77%
+
+Matriz de confusión [Reprobado (0), Aprobado (1)]:
+[[ 14   6]
+ [  6 104]]
+
+Reporte de clasificación:
+               precision    recall  f1-score   support
+
+Reprobado (0)       0.70      0.70      0.70        20
+ Aprobado (1)       0.95      0.95      0.95       110
+
+     accuracy                           0.91       130
+    macro avg       0.82      0.82      0.82       130
+ weighted avg       0.91      0.91      0.91       130
+
+Modelo guardado con Pickle en: J:\Programacion\VisualStudio\Machine Learning\03_api_reto\modelos\modelo_academico.pkl
+
+======================================================================
+ 1. GET / Y GET /salud
+======================================================================
+GET /      -> 200 {"servicio": "API de Predicción del Nivel de Estrés", "estado": "Activo", "version": "1.1.0", "documentacion": "/docs"}
+GET /salud -> 200 {"estado": "ok", "modelo_cargado": true}
+
+======================================================================
+ 2. POST /predecir - CASO BAJO ESTRÉS
+======================================================================
+Status: 200
+{
+  "nivel_estres": "bajo",
+  "probabilidades": {
+    "bajo": 99.98,
+    "medio": 0.02,
+    "alto": 0.0
+  },
+  "interpretacion": "Nivel de estrés bajo: los hábitos actuales reflejan un buen equilibrio.",
+  "recomendaciones": [
+    "Mantener los horarios actuales de sueño y descanso.",
+    "Conservar el hábito de actividad física."
+  ]
+}
+
+======================================================================
+ 3. POST /predecir - CASO ESTRÉS MODERADO
+======================================================================
+Status: 200
+{
+  "nivel_estres": "medio",
+  "probabilidades": {
+    "bajo": 2.74,
+    "medio": 87.23,
+    "alto": 10.03
+  },
+  "interpretacion": "Nivel de estrés moderado: conviene equilibrar trabajo, descanso y actividad física.",
+  "recomendaciones": [
+    "Procurar dormir al menos 7 horas diarias.",
+    "Incluir pausas breves durante la jornada.",
+    "Realizar actividad física ligera de forma regular."
+  ]
+}
+
+======================================================================
+ 4. POST /predecir - VALIDACIÓN PYDANTIC (DATO INVÁLIDO -> 422)
+======================================================================
+Status esperado 422 -> recibido: 422
+Errores detectados por Pydantic: 3
+
+======================================================================
+ 1. GET / (METADATOS Y ORIGEN DEL DATASET)
+======================================================================
+Status: 200
+{
+  "servicio": "API de Predicción de Aprobación Académica",
+  "dataset_origen": "UCI Machine Learning Repository - Student Performance (student-por.csv)",
+  "algoritmo": "RandomForestClassifier",
+  "documentacion": "/docs"
+}
+
+======================================================================
+ 2. POST /predecir - CASO APROBACIÓN
+======================================================================
+Status: 200
+{
+  "codigo_resultado": 1,
+  "estado_aprobacion": "Pronóstico favorable: aprobación estimada",
+  "probabilidad_aprobacion": 99.78,
+  "probabilidad_reprobacion": 0.22,
+  "alertas_pedagogicas": [
+    "Buen desempeño sostenido; continuar con el ritmo de estudio."
+  ]
+}
+
+======================================================================
+ 3. POST /predecir - CASO RIESGO DE REPROBACIÓN
+======================================================================
+Status: 200
+{
+  "codigo_resultado": 0,
+  "estado_aprobacion": "Pronóstico de riesgo: probable reprobación",
+  "probabilidad_aprobacion": 7.53,
+  "probabilidad_reprobacion": 92.47,
+  "alertas_pedagogicas": [
+    "Antecedente de materias reprobadas anteriormente.",
+    "Número elevado de inasistencias.",
+    "Nota del segundo periodo inferior al mínimo aprobatorio (10/20).",
+    "Se recomienda refuerzo académico inmediato."
+  ]
+}
+
+======================================================================
+ 4. POST /predecir - VALIDACIÓN PYDANTIC (422)
+======================================================================
+Status esperado 422 -> recibido: 422
+
+
+======================================================================
+ PRUEBA EN VIVO CON UVICORN + REQUESTS HTTP REALES
+======================================================================
+LIVE 02_api_ml.main:app :8100 GET -> 200 {'servicio': 'API de Predicción del Nivel de Estrés', 'estado': 'Activo', 'version': '1.1.0', 'documentacion': '/docs'}
+LIVE 02_api_ml.main:app :8100 POST /predecir -> 200 {'nivel_estres': 'medio', 'probabilidades': {'bajo': 4.27, 'medio': 86.68, 'alto': 9.05}, 'interpretacion': 'Nivel de estrés moderado: conviene equilibrar trabajo, descanso y actividad física.', 'recomendaciones': ['Procurar dormir al menos 7 horas diarias.', 'Incluir pausas breves durante la jornada.', 'Realizar actividad física ligera de forma regular.']}
+LIVE 03_api_reto.main:app :8101 GET -> 200 {'servicio': 'API de Predicción de Aprobación Académica', 'dataset_origen': 'UCI Machine Learning Repository - Student Performance (student-por.csv)', 'algoritmo': 'RandomForestClassifier', 'documentacion': '/docs'}
+LIVE 03_api_reto.main:app :8101 POST /predecir -> 200 {'codigo_resultado': 1, 'estado_aprobacion': 'Pronóstico favorable: aprobación estimada', 'probabilidad_aprobacion': 99.78, 'probabilidad_reprobacion': 0.22, 'alertas_pedagogicas': ['Buen desempeño sostenido; continuar con el ritmo de estudio.']}

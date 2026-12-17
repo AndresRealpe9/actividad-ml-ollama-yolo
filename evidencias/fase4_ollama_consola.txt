@@ -1,0 +1,54 @@
+﻿Postman JSON valido, carpetas: 5
+
+===========================================================================
+ 1. GET /
+===========================================================================
+200 {"servicio": "API Ollama + Llama 3.2", "modelo_configurado": "llama3.2", "ollama_endpoint": "http://127.0.0.1:11434/api/chat", "documentacion": "/docs"}
+
+===========================================================================
+ 2. VALIDACIÓN PREGUNTA VACÍA Y SOLO ESPACIOS (ESPERADO 422)
+===========================================================================
+Vacía -> 422 | Espacios -> 422
+
+===========================================================================
+ 3. SIMULACIÓN DE ERRORES: OLLAMA APAGADO (503) Y TIMEOUT (504)
+===========================================================================
+Ollama apagado -> 503 No se pudo conectar con Ollama en http://127.0.0.1:11434. Verifique que Ollama esté abierto o ejecute 'ollama serve'.
+Timeout -> 504 Tiempo de espera agotado (180 s) al consultar Ollama.
+
+===========================================================================
+ 4. CONSULTA REAL EN VIVO CONTRA OLLAMA (LLAMA 3.2)
+===========================================================================
+Status: 200
+{
+  "modelo": "llama3.2",
+  "pregunta": "Explica en 3 líneas qué es Machine Learning y da un ejemplo corto.",
+  "respuesta": "Machine Learning es un campo de inteligencia artificial que permite al software analizar y aprender de datos para tomar decisiones o realizar tareas específicas. Se basa en algoritmos y técnicas que permiten a los sistemas aprender de manera automática y generalizar a nuevas situaciones. \n\nUn ejemplo corto de Machine Learning es la predicción de la temperatura en un lugar determinado, utilizando datos históricos de temperaturas y otros factores como la cantidad de humedad y la presencia de nubes. El software analiza estos datos y utiliza algoritmos de aprendizaje automático para predecir la temperatura en el futuro.",
+  "tiempo_total_ms": 21286.87
+}
+
+===========================================================================
+ 1. GET /
+===========================================================================
+200 {"asistente": "Tutor Especializado en Python (Llama 3.2)", "estado": "Activo", "modelo": "llama3.2", "documentacion": "/docs"}
+
+===========================================================================
+ 2. VALIDACIÓN PREGUNTA VACÍA (422) Y ERRORES (503/504)
+===========================================================================
+Vacía -> 422 | 503 -> 503 | 504 -> 504
+
+===========================================================================
+ 3. CONSULTA REAL AL ASISTENTE ESPECIALIZADO EN PYTHON
+===========================================================================
+Status: 200
+{
+  "modelo": "llama3.2",
+  "tema": "Manejo de excepciones",
+  "pregunta": "¿Cómo se usa try/except en Python? Dame un ejemplo corto.",
+  "explicacion_y_codigo": "**1. Explicación en 2 o 3 líneas**\n\nEl `try/except` es un patrón de lógica de programación en Python que se utiliza para manejar excepciones ( errores ) en el código. Se utiliza para capturar y manejar errores específicos, permitiendo al programa seguir ejecutándose de manera segura.\n\n**2. Ejemplo corto**\n\n```python\ntry:\n    # Código que puede generar un error\n    x = 5 / 0\nexcept ZeroDivisionError:\n    # Manejo del error\n    print(\"Error: No se puede dividir por cero\")\n```\n\nEn este ejemplo, el `try` se refiere al código que puede generar un error (`x = 5 / 0`), y el `except` se refiere al bloque de código que se ejecuta cuando se produce un error (`ZeroDivisionError`).",
+  "tiempo_respuesta_ms": 22297.36
+}
+
+LIVE 04_ollama.api_ollama_general.main:app :8002/preguntar -> 200 {'modelo': 'llama3.2', 'pregunta': '¿Qué es JSON en una frase?', 'respuesta': 'JSON (JavaScript Object Notation) es un formato de datos estructurado que se utiliza para compartir información en la web. En una frase, JSON se puede utilizar para describir la estructura de un objeto o array de datos. Por ejemplo, podrías utilizar JSON para describir la estructura de un objeto que contiene información como el nombre, la dirección, el número de teléfono, etc.\n\nPor ejemplo, aquí te dejo un ejemplo de JSON en una frase:\n\n```\n{\n  "nombre": "Juan",\n  "dirección": "Calle 123, Ciudad",\n  "teléfono": "1234567890"\n}\n```\n\nEn este ejemplo, JSON describe la estructura de un objeto que contiene tres campos: nombre, dirección y teléfono. Cada campo tiene un valor específico y se puede acceder utilizando el símbolo de punto (`.`) para acceder a los valores de cada campo.', 'tiempo_total_ms': 20483.65}
+LIVE 04_ollama.reto_asistente_programacion.main:app :8003/orientar -> 200 {'modelo': 'llama3.2', 'tema': 'Funciones', 'pregunta': '¿Cómo se define una función en Python? Da un ejemplo corto.', 'explicacion_y_codigo': 'Una función en Python se define utilizando la palabra reservada `def`. Se define como una expresión que devuelve un valor, y se puede acceder a ella utilizando un nombre.\n\nEjemplo:\n```python\ndef suma(a, b):\n    return a + b\n```\nEn este ejemplo, la función `suma` toma dos parámetros `a` y `b` y devuelve su suma. Puedes llamarla de la siguiente manera:\n```python\nprint(suma(2, 3))  # Imprimirá 5\n```\nNota que la función `suma` no tiene un cuerpo, solo una definición.', 'tiempo_respuesta_ms': 25888.9}
+

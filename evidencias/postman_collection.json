@@ -1,0 +1,277 @@
+{
+  "info": {
+    "name": "Taller ML, Ollama y YOLO - Edwin Andres Realpe",
+    "description": "Colección de endpoints FastAPI para pruebas en Postman (Fases 3, 4 y 5).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Fase 3 - API ML Estrés (Puerto 8000)",
+      "item": [
+        {
+          "name": "Estado General (GET /)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8000",
+              "path": [""]
+            }
+          }
+        },
+        {
+          "name": "Predecir Estrés (POST /predecir)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"horas_sueno\": 5.0,\n  \"horas_trabajo\": 10.0,\n  \"actividad_fisica\": 0.3,\n  \"nivel_cansancio\": 7.5\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/predecir",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8000",
+              "path": ["predecir"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fase 3 - Reto API Académica UCI (Puerto 8001)",
+      "item": [
+        {
+          "name": "Predecir Aprobación (POST /predecir)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 17,\n  \"studytime\": 3,\n  \"failures\": 0,\n  \"freetime\": 3,\n  \"goout\": 2,\n  \"absences\": 2,\n  \"G1\": 14,\n  \"G2\": 15\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8001/predecir",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8001",
+              "path": ["predecir"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fase 4 - API Ollama General (Puerto 8002)",
+      "item": [
+        {
+          "name": "Estado General (GET /)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8002/",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8002",
+              "path": [""]
+            }
+          }
+        },
+        {
+          "name": "Preguntar a Llama 3.2 (POST /preguntar)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pregunta\": \"¿Qué es una API REST y para qué sirve?\",\n  \"temperatura\": 0.5\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8002/preguntar",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8002",
+              "path": ["preguntar"]
+            }
+          }
+        },
+        {
+          "name": "Error Pregunta Vacía (POST /preguntar -> 422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pregunta\": \"   \",\n  \"temperatura\": 0.5\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8002/preguntar",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8002",
+              "path": ["preguntar"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fase 4 - Reto Asistente Python (Puerto 8003)",
+      "item": [
+        {
+          "name": "Estado Asistente Python (GET /)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8003/",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8003",
+              "path": [""]
+            }
+          }
+        },
+        {
+          "name": "Orientar en Python (POST /orientar)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pregunta\": \"¿Cómo se usa try/except en Python con un ejemplo corto?\",\n  \"tema\": \"Manejo de excepciones\",\n  \"temperatura\": 0.3\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8003/orientar",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8003",
+              "path": ["orientar"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fase 5 - API YOLO Visión (Puerto 8004)",
+      "item": [
+        {
+          "name": "Detectar Objetos JSON (POST /detectar)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "archivo",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8004/detectar?conf_minima=0.40",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8004",
+              "path": ["detectar"],
+              "query": [
+                {
+                  "key": "conf_minima",
+                  "value": "0.40"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fase 6 - Proyecto Integrador B (Puerto 8080)",
+      "item": [
+        {
+          "name": "Salud Ollama (GET /salud)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8080/salud",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8080",
+              "path": ["salud"]
+            }
+          }
+        },
+        {
+          "name": "Preguntar al Asistente B (POST /asistente/preguntar)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pregunta\": \"¿Cómo recorrer una lista con índice usando enumerate en Python?\",\n  \"lenguaje\": \"Python\",\n  \"modo\": \"ejemplo_codigo\",\n  \"session_id\": \"edwin-sesion-1\",\n  \"temperatura\": 0.3\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8080/asistente/preguntar",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8080",
+              "path": ["asistente", "preguntar"]
+            }
+          }
+        },
+        {
+          "name": "Consultar Historial (GET /asistente/historial/edwin-sesion-1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8080/asistente/historial/edwin-sesion-1",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8080",
+              "path": ["asistente", "historial", "edwin-sesion-1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+﻿=== PRACTICA 1 ===
+Imagen procesada: J:\Programacion\VisualStudio\Machine Learning\venv\Lib\site-packages\ultralytics\assets\bus.jpg | Objetos detectados: 4
+ - bus: 87.3% | bbox=(22, 231, 805, 756)
+ - person: 86.6% | bbox=(48, 398, 245, 902)
+ - person: 85.3% | bbox=(669, 392, 809, 877)
+ - person: 82.5% | bbox=(221, 405, 344, 857)
+Imagen anotada guardada en: evidencias\yolo_practica1_anotada.jpg
+
+=== PRACTICA 2 ===
+Imagen: J:\Programacion\VisualStudio\Machine Learning\venv\Lib\site-packages\ultralytics\assets\bus.jpg
+Personas detectadas (clase 0 'person'): 3
+Confianzas (%): [86.6, 85.3, 82.5]
+Estado aforo (límite 3): NORMAL
+Resultado guardado en: evidencias\yolo_practica2_personas.jpg
+
+=== PRACTICA 3 (TestClient) ===
+===========================================================================
+ 1. GET /
+===========================================================================
+200 {"servicio": "API de Detección de Objetos con YOLOv8", "modelo": "yolov8n.pt", "clases_soportadas": 80, "documentacion": "/docs"}
+
+===========================================================================
+ 2. POST /detectar CON IMAGEN REAL (bus.jpg)
+===========================================================================
+Status: 200
+{
+  "total_objetos": 4,
+  "resumen_por_clase": {
+    "bus": 1,
+    "person": 3
+  },
+  "detecciones": [
+    {
+      "objeto": "bus",
+      "clase_id": 5,
+      "confianza": 0.8734,
+      "porcentaje_confianza": "87.3%",
+      "bbox": {
+        "x1": 22,
+        "y1": 231,
+        "x2": 805,
+        "y2": 756
+      }
+    },
+    {
+      "objeto": "person",
+      "clase_id": 0,
+      "confianza": 0.8657,
+      "porcentaje_confianza": "86.6%",
+      "bbox": {
+        "x1": 48,
+        "y1": 398,
+        "x2": 245,
+        "y2": 902
+      }
+    },
+    {
+      "objeto": "person",
+      "clase_id": 0,
+      "confianza": 0.8528,
+      "porcentaje_confianza": "85.3%",
+      "bbox": {
+        "x1": 669,
+        "y1": 392,
+        "x2": 809,
+        "y2": 877
+      }
+    },
+    {
+      "objeto": "person",
+      "clase_id": 0,
+      "confianza": 0.8252,
+      "porcentaje_confianza": "82.5%",
+      "bbox": {
+        "x1": 221,
+        "y1": 405,
+        "x2": 344,
+        "y2": 857
+      }
+    }
+  ]
+}
+
+===========================================================================
+ 3. POST /detectar/imagen-anotada
+===========================================================================
+Imagen anotada guardada en: J:\Programacion\VisualStudio\Machine Learning\evidencias\yolo_api_anotada.jpg (356175 bytes)
+
+===========================================================================
+ 4. VALIDACIÓN ARCHIVO INVÁLIDO (ESPERADO 400)
+===========================================================================
+Status esperado 400 -> recibido: 400 {'detail': 'El archivo enviado no es una imagen válida o está dañado.'}
+
+=== PRACTICA 3 (UVICORN LIVE HTTP) ===
+LIVE 05_yolo.api_yolo.main:app :8004/detectar -> 200 {'total_objetos': 4, 'resumen_por_clase': {'bus': 1, 'person': 3}, 'detecciones': [{'objeto': 'bus', 'clase_id': 5, 'confianza': 0.8734, 'porcentaje_confianza': '87.3%', 'bbox': {'x1': 22, 'y1': 231, 'x2': 805, 'y2': 756}}, {'objeto': 'person', 'clase_id': 0, 'confianza': 0.8657, 'porcentaje_confianza': '86.6%', 'bbox': {'x1': 48, 'y1': 398, 'x2': 245, 'y2': 902}}, {'objeto': 'person', 'clase_id': 0, 'confianza': 0.8528, 'porcentaje_confianza': '85.3%', 'bbox': {'x1': 669, 'y1': 392, 'x2': 809, 'y2': 877}}, {'objeto': 'person', 'clase_id': 0, 'confianza': 0.8252, 'porcentaje_confianza': '82.5%', 'bbox': {'x1': 221, 'y1': 405, 'x2': 344, 'y2': 857}}]}
+

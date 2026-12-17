@@ -1,0 +1,120 @@
+﻿======================================================================
+ PASO 1: CARGA DEL DATASET REAL DE ESTRÉS CON PANDAS
+======================================================================
+Dataset cargado desde: J:\Programacion\VisualStudio\Machine Learning\01_ml_estres\data\dataset_estres.csv
+Dimensiones: 300 filas, 5 columnas
+
+Primeras 5 filas:
+   horas_sueno  horas_trabajo  actividad_fisica  nivel_cansancio nivel_estres
+0          7.4           11.5               1.4              5.7         bajo
+1          5.5            4.9               0.6              5.4         bajo
+2          8.1            9.7               1.9              4.0         bajo
+3          8.3            7.3               0.6              5.7         bajo
+4          4.3            7.9               0.6              6.0        medio
+
+Valores nulos por columna:
+horas_sueno         0
+horas_trabajo       0
+actividad_fisica    0
+nivel_cansancio     0
+nivel_estres        0
+dtype: int64
+
+======================================================================
+ PASO 2: VARIABLES PREDICTORAS (X) Y VARIABLE OBJETIVO (y)
+======================================================================
+Variables predictoras (X): ['horas_sueno', 'horas_trabajo', 'actividad_fisica', 'nivel_cansancio']
+Variable objetivo (y): 'nivel_estres'
+Distribución de clases:
+nivel_estres
+bajo     250
+medio     47
+alto       3
+Name: count, dtype: int64
+
+======================================================================
+ PASO 3: DIVISIÓN EN ENTRENAMIENTO Y PRUEBA (SIN FUGA DE DATOS)
+======================================================================
+Entrenamiento (Train): 240 registros
+Prueba (Test):         60 registros
+Distribución en Train: {'bajo': 200, 'medio': 38, 'alto': 2}
+Distribución en Test:  {'bajo': 50, 'medio': 9, 'alto': 1}
+
+======================================================================
+ PASO 4: ENTRENAMIENTO CON PIPELINE (SCALER + REGRESIÓN LOGÍSTICA)
+======================================================================
+Modelo entrenado correctamente con modelo.fit(X_train, y_train).
+Clases aprendidas: ['alto', 'bajo', 'medio']
+
+======================================================================
+ PASO 5: EVALUACIÓN EN DATOS NO VISTOS (CONJUNTO DE PRUEBA)
+======================================================================
+Exactitud (Accuracy): 90.00%
+
+Matriz de confusión (filas=real, columnas=predicción [bajo, medio, alto]):
+[[49  1  0]
+ [ 4  5  0]
+ [ 0  1  0]]
+
+Reporte de clasificación (classification_report):
+              precision    recall  f1-score   support
+
+        bajo       0.92      0.98      0.95        50
+       medio       0.71      0.56      0.62         9
+        alto       0.00      0.00      0.00         1
+
+    accuracy                           0.90        60
+   macro avg       0.55      0.51      0.53        60
+weighted avg       0.88      0.90      0.89        60
+
+======================================================================
+ PASO 6: GUARDADO DEL MODELO ENTRENADO CON PICKLE
+======================================================================
+Modelo guardado exitosamente en: J:\Programacion\VisualStudio\Machine Learning\01_ml_estres\modelos\modelo_estres.pkl
+
+Modelo cargado exitosamente desde: J:\Programacion\VisualStudio\Machine Learning\01_ml_estres\modelos\modelo_estres.pkl
+
+======================================================================
+ PREDICCIÓN CON NUEVOS DATOS
+======================================================================
+
+Caso: Persona A (Buen descanso y actividad física)
+ - Entradas: sueño=8.2h, trabajo=6.5h, actividad=1.8h, cansancio=3.0
+ => Nivel de estrés predicho: BAJO
+ => Probabilidades: [alto: 0.0% | bajo: 100.0% | medio: 0.0%]
+
+Caso: Persona B (Poco sueño y cansancio elevado)
+ - Entradas: sueño=4.8h, trabajo=10.5h, actividad=0.2h, cansancio=7.4
+ => Nivel de estrés predicho: MEDIO
+ => Probabilidades: [alto: 10.0% | bajo: 2.7% | medio: 87.2%]
+
+Caso: Persona C (Sobrecarga extrema y casi sin descanso)
+ - Entradas: sueño=3.8h, trabajo=11.5h, actividad=0.0h, cansancio=8.6
+ => Nivel de estrés predicho: MEDIO
+ => Probabilidades: [alto: 35.1% | bajo: 0.1% | medio: 64.8%]
+
+========================================================================================
+ COMPARACIÓN DE ALGORITMOS CON LAS MISMAS PARTICIONES (TRAIN=240 / TEST=60)
+========================================================================================
+          Algoritmo Accuracy Train Accuracy Test Precision (W) Recall (W) F1-Score (W) F1-Score (Macro)
+Logistic Regression         88.75%        90.00%        87.76%     90.00%       88.66%           52.55%
+      Decision Tree         95.83%        78.33%        73.49%     78.33%       75.72%           33.93%
+      Random Forest         97.50%        86.67%        84.04%     86.67%       85.17%           47.73%
+
+========================================================================================
+ ANÁLISIS DE RESULTADOS
+========================================================================================
+1. Mejor desempeño: Logistic Regression obtuvo el mejor rendimiento en el conjunto de
+   prueba (90.00% de Accuracy y 88.66% de F1 ponderado), superando
+   a Random Forest (86.67%) y a Decision Tree (78.33%).
+2. Por qué gana Logistic Regression: En este dataset de estrés, las variables guardan
+   una relación bastante lineal y progresiva (menos sueño y mayor cansancio aumentan el
+   estrés), por lo que una frontera lineal generaliza mejor con 240 datos de entrenamiento
+   (Train 88.75% vs Test 90.00%, sin sobreajuste).
+3. Por qué Random Forest supera a Decision Tree: Un solo árbol (78.33% en Test
+   frente a 95.83% en Train) se sobreajusta a cortes particulares del entrenamiento.
+   Random Forest promedia 100 árboles y reduce esa varianza, logrando 86.67% en Test.
+4. Nota sobre la clase 'alto': El dataset completo solo contiene 3 registros 'alto'
+   (2 en entrenamiento y 1 en prueba), por lo que ningún modelo logra aprender bien esa
+   clase minoritaria hasta contar con más ejemplos reales.
+

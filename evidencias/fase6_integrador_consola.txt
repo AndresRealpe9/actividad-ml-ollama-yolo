@@ -1,0 +1,51 @@
+﻿Postman JSON valido, carpetas: 6
+
+================================================================================
+ 1. GET / Y GET /salud
+================================================================================
+GET /     -> 200 {"proyecto": "Proyecto B - Asistente Virtual de Programación", "estado": "Operativo", "modelo": "llama3.2", "ollama_url": "http://127.0.0.1:11434/api/chat", "modos_disponibles": ["explicar", "corregir_error", "ejemplo_codigo"], "documentacion": "/docs"}
+GET /salud-> 200 {"estado": "ok", "ollama_activo": true, "modelo_objetivo": "llama3.2", "modelo_disponible": true, "modelos_instalados": ["llama3.2:latest", "llama3.2:1b"]}
+
+================================================================================
+ 2. VALIDACIONES DE ERRORES (422, 503, 504)
+================================================================================
+Vacía -> 422 | Ollama apagado -> 503 | Timeout -> 504
+
+================================================================================
+ 3. CONSULTA REAL CON SESIÓN (MODO ejemplo_codigo)
+================================================================================
+Status: 200
+{
+  "modelo": "llama3.2",
+  "lenguaje": "Python",
+  "modo": "ejemplo_codigo",
+  "session_id": "edwin-test",
+  "mensajes_en_sesion": 2,
+  "pregunta": "¿Cómo recorrer una lista con índice usando enumerate en Python?",
+  "respuesta": "Puedes utilizar el método `enumerate` para recorrer una lista con índice de la siguiente manera:\n\n```python\nfrutas = ['manzana', 'plátano', 'naranja']\n\nfor i, fruta in enumerate(frutas):\n    print(f\"El índice {i} de la lista es: {fruta}\")\n```\n\nEste código imprime el índice de cada elemento de la lista y su valor correspondiente.",
+  "tiempo_total_ms": 38993.51
+}
+
+================================================================================
+ 4. CONSULTA REAL DE SEGUIMIENTO EN LA MISMA SESIÓN (MODO explicar)
+================================================================================
+Status: 200
+{
+  "modelo": "llama3.2",
+  "lenguaje": "Python",
+  "modo": "explicar",
+  "session_id": "edwin-test",
+  "mensajes_en_sesion": 4,
+  "pregunta": "Y en ese ejemplo, ¿para qué sirve el parámetro start=1?",
+  "respuesta": "En el ejemplo anterior, el parámetro `start=1` se utiliza para indicar desde el primer elemento de la lista hasta el último elemento. En otras palabras, `enumerate` comienza desde el índice 1 en lugar de 0.\n\nPor ejemplo, si la lista tiene 5 elementos y queremos recorrerla de manera normal, `enumerate` nos daría:\n\n* (0, 'manzana')\n* (1, 'plátano')\n* (2, 'naranja')\n* (3, 'fresa')\n* (4, 'melon')\n\nSin embargo, si queremos recorrer la lista de manera que el índice sea 1 más que el elemento, `enumerate` nos da:\n\n* (1, 'manzana')\n* (2, 'plátano')\n* (3, 'naranja')\n* (4, 'fresa')\n* (5, 'melon')\n\nPor lo tanto, el parámetro `start=1` es esencial para que `enumerate` recorra la lista de manera que el índice sea 1 más que el elemento.",
+  "tiempo_total_ms": 29722.73
+}
+
+================================================================================
+ 5. CONSULTA Y LIMPIEZA DE HISTORIAL
+================================================================================
+Historial: 200 total_mensajes= 4
+Limpieza: 200 {'session_id': 'edwin-test', 'limpiado': True}
+
+LIVE 06_integrador.main:app :8080/asistente/preguntar -> 200 {'modelo': 'llama3.2', 'lenguaje': 'Python', 'modo': 'explicar', 'session_id': None, 'mensajes_en_sesion': 2, 'pregunta': '¿Qué hace len() en Python? Responde en 2 líneas.', 'respuesta': 'La función `len()` en Python devuelve el número de elementos en una lista.', 'tiempo_total_ms': 2361.44}
+
